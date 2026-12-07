@@ -27,6 +27,7 @@ namespaces = false
 [tool.ruff]
 line-length = 120
 exclude = [".venv*", "*.md"]
+extend-exclude = ["skills/cerebro-doug-demarco"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP"]
@@ -39,5 +40,5 @@ check_untyped_defs = true
 no_implicit_optional = true
 warn_unused_configs = true
 plugins = ["pydantic.mypy"]
-# tmp/ is untracked scratch space — never part of the validated tree.
-exclude = [".venv*", "tmp"]
+# The imported skill ships its scripts in their original form.
+exclude = [".venv*", "tmp", "^skills/cerebro-doug-demarco/"]

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITULO_PAGINA}}</title>
+<!-- A fonte de título vem do Google Fonts, com os espaços do nome trocados por + (Lilita One vira Lilita+One). Fonte do sistema, como Georgia ou Arial: apague a linha de baixo. -->
+<link href="https://fonts.googleapis.com/css2?family={{FONTE_TITULO_URL}}&display=swap" rel="stylesheet">
+<!-- A marca é dela: a cor de destaque (botão, filete das provas e círculo numerado dos passos) e a fonte de título saem do universo visual dela. Sem marca definida, #020202 e Lilita One. O texto do botão é #ffffff, ou #020202 quando a cor de destaque é clara. -->
+<style>
+  :root { --tinta:#020202; --papel:#ffffff; --cinza:#8f919e; --linha:#e4e6ea; --destaque:{{COR_DESTAQUE}}; --texto-botao:{{COR_TEXTO_BOTAO}}; --titulo:"{{FONTE_TITULO}}", "Arial Black", Arial, sans-serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--papel); color:var(--tinta); font-family:"Times New Roman", Times, serif; font-size:20px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  .carta { max-width:700px; margin:0 auto; padding:40px 30px 60px; }
+  .rotulo { font-size:14px; color:var(--cinza); text-align:center; margin:0 0 18px; letter-spacing:.02em; }
+  .preheadline { font-size:19px; font-weight:700; text-align:center; line-height:1.35; margin:0; }
+  h1 { font-family:var(--titulo); font-weight:normal; font-size:52px; line-height:1.08; text-align:center; margin:20px 0 18px; }
+  .sub { font-style:italic; font-size:25px; line-height:1.35; text-align:center; color:#2b2b2b; margin:0 0 24px; }
+  .de { text-align:center; color:var(--cinza); font-size:17px; line-height:1.4; margin:0 0 36px; }
+  .de span { display:block; }
+  hr { border:0; border-top:1px solid var(--linha); margin:0 0 34px; }
+  h3 { font-weight:800; font-size:23px; line-height:1.3; margin:40px 0 14px; }
+  p { margin:0 0 20px; }
+  ul { margin:0 0 24px; padding-left:26px; }
+  ul li { margin-bottom:10px; }
+  ol.metodo { list-style:none; padding:0; margin:8px 0 24px; counter-reset:passo; }
+  ol.metodo li { counter-increment:passo; margin:0 0 22px; padding-left:46px; position:relative; }
+  ol.metodo li::before { content:counter(passo); position:absolute; left:0; top:2px; width:30px; height:30px; border-radius:50%; background:var(--destaque); color:var(--texto-botao); font-family:var(--titulo); font-size:17px; line-height:30px; text-align:center; }
+  ol.metodo b { display:block; font-family:var(--titulo); font-weight:normal; font-size:24px; letter-spacing:.01em; line-height:1.2; margin-bottom:4px; }
+  .provas p { border-left:4px solid var(--destaque); padding-left:16px; }
+  .mk { background:#ffe66d; padding:0 4px; border-radius:3px; }
+  .botao { display:block; width:100%; background:var(--destaque); color:var(--texto-botao); padding:18px 30px; text-align:center; text-decoration:none; border-radius:6px; font-family:"Times New Roman", Times, serif; font-size:21px; font-weight:700; margin:30px 0 22px; }
+  .assina { margin-top:6px; }
+  @media screen and (max-width:799px) {
+    body { font-size:18px; }
+    .carta { padding:28px 20px 50px; }
+    h1 { font-size:36px; }
+    .sub { font-size:20px; }
+    .preheadline { font-size:16px; }
+    h3 { font-size:20px; }
+    ol.metodo b { font-size:21px; }
+    .botao { font-size:18px; }
+  }
+</style>
+</head>
+<body>
+<main class="carta">
+  <!-- Cada linha com campo que ela não tem sai inteira: rótulo, subheadline, linha "De:" e assinatura são opcionais. -->
+  <p class="rotulo">{{ROTULO}}</p>
+  <p class="preheadline">{{PRE_HEADLINE}}</p>
+  <h1>{{HEADLINE}}</h1>
+  <p class="sub">{{SUBHEADLINE}}</p>
+  <!-- Linha "De:" com o nome e a cidade dela, cada linha num span. Exemplo: <span>De: Nome Sobrenome</span><span>Cidade, Estado.</span> -->
+  <p class="de">{{DE_LINHA}}</p>
+  <hr>
+  <!-- O corpo: a abertura em parágrafos, cada seção com o título num h3, o método num ol class="metodo" com o nome do passo em b e a explicação logo depois, as provas num div class="provas" e os parágrafos da chamada. -->
+{{CORPO}}
+  <a class="botao" href="{{CHAMADA_LINK}}" target="_blank" rel="noopener">{{CHAMADA_BOTAO}}</a>
+  <p class="assina">{{ASSINATURA}}</p>
+</main>
+</body>
+</html>

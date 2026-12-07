@@ -1,0 +1,22 @@
+# Defaults keep the existing wow project available with the original Compose command.
+name: agentos-${AGENTOS_ORG_SLUG:-wow}
+
+services:
+  agentos-db:
+    container_name: agentos-${AGENTOS_ORG_SLUG:-wow}-db
+    ports: !reset []
+
+  agentos-api:
+    container_name: agentos-${AGENTOS_ORG_SLUG:-wow}-api
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    ports: !override
+      - "127.0.0.1:${AGENTOS_ORG_PORT:-8001}:8000"
+    volumes: !override
+      - workspace:/app/tmp
+      - ./tmp/raine-proxy:/run/raine-proxy:ro
+    environment:
+      RAINE_PROXY_SOCKET: /run/raine-proxy/relay.sock
+      OS_MANAGER_READ_MEMORY: "true"
+
+volumes:
+  workspace:

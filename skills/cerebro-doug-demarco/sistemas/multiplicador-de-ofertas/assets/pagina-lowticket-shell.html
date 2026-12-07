@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<!--
+  ============================================================================
+  PÁGINA DE VENDA DO PRODUTO · MOLDE DE PÁGINA DE CAPTURA DE CINCO BLOCOS
+  ============================================================================
+  O formato é fixo: barra de aviso, topo, os seis bullets, botão final e
+  rodapé. Muda só a cor, a fonte e o texto, e os três são da marca de quem
+  vende. Quem preenche é o preenchedor, que lê um JSON de tokens, apaga este
+  comentário e falha se sobrar algum token:
+    sistemas/multiplicador-de-ofertas/scripts/preencher_pagina_lowticket.py
+  O método inteiro (os blocos, a tabela de tokens, o bullet magnético, a
+  urgência real e o checklist) está em:
+    sistemas/multiplicador-de-ofertas/references/formato-pagina-lowticket.md
+
+  Regras que o preenchedor aplica:
+  1. Sem restrição real (data de fechamento, vaga limitada, preço que sobe
+     numa data confirmada), a barra de aviso e a linha de reforço saem
+     inteiras. Urgência inventada nunca entra.
+  2. Quem não roda anúncio no Instagram ou no Facebook perde o aviso da Meta.
+  3. Cor e fonte vêm da marca de quem vende. Sem cor, a ferramenta pergunta.
+  4. O cartão do topo é um desenho em CSS até existir foto ou vídeo real.
+  ============================================================================
+-->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{PAGE_TITLE}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family={{FONT_DISPLAY}}:wght@400;500;600;700;800;900&family={{FONT_BODY}}:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--primary:{{COLOR_PRIMARY}};--primary-d:{{COLOR_PRIMARY_DARK}};--action:{{COLOR_ACTION}};--action-d:{{COLOR_ACTION_DARK}};--ink:{{COLOR_INK}};--grey:{{COLOR_GREY}};--soft:{{COLOR_SOFT}};--line:{{COLOR_LINE}}}
+  *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+  body{font-family:'{{FONT_BODY}}',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.65;font-size:17px}
+  h1,h2,h3,.h{font-family:'{{FONT_DISPLAY}}',sans-serif;font-weight:800;line-height:1.12;letter-spacing:-.01em}
+  .wrap{max-width:780px;margin:0 auto;padding:0 22px}.center{text-align:center}
+  .eyebrow{font-family:'{{FONT_DISPLAY}}',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:13px;color:var(--primary-d)}
+  section{padding:58px 0}.alt{background:var(--soft)}
+  .cta{display:inline-block;background:var(--action);color:#fff;font-family:'{{FONT_DISPLAY}}',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;font-size:16px;padding:18px 38px;border-radius:14px;box-shadow:0 10px 0 0 var(--action-d);transition:transform .12s,box-shadow .12s}
+  .cta:hover{transform:translateY(2px);box-shadow:0 8px 0 0 var(--action-d)}.cta.lg{font-size:18px;padding:21px 46px;width:100%;max-width:420px}
+  .cta-sub{display:block;font-size:13px;color:var(--grey);margin-top:12px;font-weight:500}
+  .pill{display:inline-block;background:color-mix(in srgb, var(--primary) 12%, white);color:var(--primary-d);font-weight:700;font-family:'{{FONT_DISPLAY}}',sans-serif;font-size:13px;padding:7px 15px;border-radius:999px;margin-bottom:16px}
+  hr{border:0;border-top:1px solid var(--line);margin:8px 0}
+
+  /* 1. barra de aviso, só com restrição real */
+  .urgency{background:var(--action);color:#fff;font-family:'{{FONT_DISPLAY}}',sans-serif;font-weight:700;font-size:clamp(13px,1.8vw,15px);text-align:center;padding:11px 16px;letter-spacing:.02em}
+
+  /* 2. topo */
+  .hero{padding:44px 0 30px;background:radial-gradient(120% 90% at 50% 0,color-mix(in srgb, var(--primary) 10%, white) 0,#fff 60%);text-align:center}
+  .hero h1{font-size:clamp(28px,4.6vw,46px)}
+  .hero .sub{font-size:18px;color:var(--action-d);font-weight:700;margin:14px auto 0;max-width:44ch;font-family:'{{FONT_DISPLAY}}'}
+  /* cartão do topo: desenho em CSS até existir foto ou vídeo real da marca */
+  .videocard{position:relative;aspect-ratio:16/9;max-width:640px;margin:30px auto 0;overflow:hidden;border-radius:14px;box-shadow:0 20px 46px rgba(20,40,40,.16)}
+  .videocard .photo{position:absolute;inset:0;background:linear-gradient(135deg,color-mix(in srgb, var(--primary) 18%, white),color-mix(in srgb, var(--primary) 4%, white))}
+  .videocard .overlay{position:absolute;inset:0 55% 0 0;background:linear-gradient(to right, var(--ink) 70%, transparent);display:flex;flex-direction:column;justify-content:center;padding:1.4rem 1.4rem 1.4rem 1.8rem;text-align:left}
+  .videocard .overlay .k{font-family:'{{FONT_DISPLAY}}',sans-serif;font-size:clamp(11px,1.4vw,13px);font-weight:700;color:var(--action);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem}
+  .videocard .overlay .t{font-family:'{{FONT_DISPLAY}}',sans-serif;font-size:clamp(17px,2.4vw,26px);font-weight:900;color:#fff;line-height:1.15}
+  .videocard .overlay .g{font-family:'{{FONT_BODY}}',sans-serif;font-size:clamp(11px,1.2vw,13px);color:var(--primary);font-weight:600;margin-top:.4rem}
+  .videocard .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;background:#fff3;border:3px solid #fffc;display:flex;align-items:center;justify-content:center;transition:transform .2s,background .2s}
+  .videocard .play::after{content:"";border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff;margin-left:3px}
+  .videocard:hover .play{background:var(--action);transform:translate(-50%,-50%) scale(1.08)}
+
+  /* 3. os seis bullets, largura cheia */
+  .blist div{display:flex;align-items:flex-start;gap:.7rem;margin-bottom:1rem;text-align:left}
+  .blist .c{width:22px;height:22px;border-radius:50%;background:var(--primary);flex:none;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .blist .c::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-top:-2px}
+  .blist p{font-size:16px}
+
+  /* 4. botão final */
+  .reinforce{font-family:'{{FONT_DISPLAY}}',sans-serif;font-weight:700;font-size:14px;color:var(--primary-d)}
+
+  footer{background:var(--ink);color:#8a9099;padding:34px 0;font-size:12.5px;text-align:center}footer a{color:#aeb4bb}
+
+  @media(max-width:640px){.videocard .overlay{inset:0 40% 0 0}}
+</style>
+</head>
+<body>
+
+<!-- 1. BARRA DE AVISO: só com restrição real. Sem ela, o preenchedor apaga este bloco inteiro. -->
+<div class="urgency">{{URGENCY_LINE}}</div>
+
+<!-- 2. TOPO -->
+<section class="hero"><div class="wrap">
+  <span class="pill">{{OFFER_NAME}} · {{BRAND_NAME}}</span>
+  <h1>{{HEADLINE}} <span style="color:var(--action-d)">{{HEADLINE_HIGHLIGHT}}</span></h1>
+  <p class="sub">{{SUBHEAD}}</p>
+
+  <!-- CARTÃO DO TOPO: troque este bloco por uma foto ou um vídeo real da marca, quando existir -->
+  <div class="videocard">
+    <div class="photo"></div>
+    <div class="overlay">
+      <div class="k">{{BRAND_NAME}}</div>
+      <div class="t">{{VIDEOCARD_TITLE}}</div>
+      <div class="g">{{VIDEOCARD_TAG}}</div>
+    </div>
+    <div class="play"></div>
+  </div>
+
+  <div style="margin-top:26px"><a href="{{CHECKOUT_URL}}" class="cta lg">{{CTA_PRIMARY}}</a><span class="cta-sub">{{TRUST_LINE}}</span></div>
+  <hr style="max-width:640px;margin:20px auto 0">
+</div></section>
+
+<!-- 3. OS SEIS BULLETS -->
+<section><div class="wrap">
+  <h2 class="big" style="font-size:clamp(22px,3vw,30px);margin-bottom:1.3rem">{{CHECKLIST_HEADLINE}}</h2>
+  <div class="blist">
+    <div><span class="c"></span><p><b>{{ITEM_1_LEAD}}</b> {{ITEM_1_REST}}</p></div>
+    <div><span class="c"></span><p><b>{{ITEM_2_LEAD}}</b> {{ITEM_2_REST}}</p></div>
+    <div><span class="c"></span><p><b>{{ITEM_3_LEAD}}</b> {{ITEM_3_REST}}</p></div>
+    <div><span class="c"></span><p><b>{{ITEM_4_LEAD}}</b> {{ITEM_4_REST}}</p></div>
+    <div><span class="c"></span><p><b>{{ITEM_5_LEAD}}</b> {{ITEM_5_REST}}</p></div>
+    <div><span class="c"></span><p><b>{{ITEM_6_LEAD}}</b> {{ITEM_6_REST}}</p></div>
+  </div>
+</div></section>
+
+<!-- 4. BOTÃO FINAL -->
+<section class="alt center"><div class="wrap">
+  <a href="{{CHECKOUT_URL}}" class="cta lg">{{CTA_SECONDARY}}</a>
+  <span class="cta-sub">{{TRUST_LINE}}</span>
+  <!-- LINHA DE REFORÇO: só com restrição real. Sem ela, o preenchedor apaga esta linha. -->
+  <p class="reinforce" style="margin-top:18px">{{SCARCITY_LINE}}</p>
+</div></section>
+
+<!-- 5. RODAPÉ -->
+<footer><div class="wrap">
+  <p>© {{OFFER_NAME}} · {{BRAND_NAME}} · <a href="{{LINK_TERMOS}}">Termos</a> · <a href="{{LINK_PRIVACIDADE}}">Privacidade</a> · <a href="{{LINK_CONTATO}}">Contato</a></p>
+  <p style="margin-top:10px;max-width:560px;margin-left:auto;margin-right:auto;color:#6b7079"><!-- META -->Este site não faz parte nem é endossado pelo Facebook/Meta ou pelo Instagram. <!-- /META -->{{RESULTS_DISCLAIMER}}</p>
+</div></footer>
+</body></html>

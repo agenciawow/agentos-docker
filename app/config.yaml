@@ -1,4 +1,22 @@
 manifest:
+  cerebro-doug-demarco:
+    description: "Mentoria e execução com os 11 sistemas do Cérebro Doug Demarco para negócios solo."
+    quick_prompts:
+      - "Começar"
+      - "Mostra o menu completo dos 11 sistemas do modo execução."
+      - "Quero usar Clareza Brutal para enxugar um texto na minha voz."
+  doug-exe-12:
+    description: "Mentoria direta sobre posicionamento, oferta, preço e venda, com os sistemas do Cérebro."
+    quick_prompts:
+      - "DOUG.EXE, minha oferta travou. Quero saber por onde começar."
+      - "Minha bio está fraca. Quero entender o que ela deixa de dizer."
+      - "Um cliente disse que vai pensar depois de ver o preço. Como eu respondo?"
+  raya-sys:
+    description: "Mentoria de narrativa, presença e monetização, conectada aos sistemas do Cérebro."
+    quick_prompts:
+      - "DESPERTAR RAYA.EXE 2.0"
+      - "Raya, minha oferta não vende. Quero entender o que está faltando."
+      - "Raya, quero analisar a primeira linha da minha bio."
   os-manager-internal:
     description: "Build agents, check platform health, and coordinate work across this AgentOS."
     quick_prompts:

@@ -35,6 +35,11 @@ CMD []
 # ===========================================================================
 FROM base AS agentos
 
+# The Cérebro skill renders its HTML documents and artwork with Chromium.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends chromium fonts-liberation \
+    && rm -rf /var/lib/apt/lists/*
+
 # The local API uses the host Docker daemon to manage sibling sandboxes.
 COPY --from=docker:29-cli /usr/local/bin/docker /usr/local/bin/docker
 

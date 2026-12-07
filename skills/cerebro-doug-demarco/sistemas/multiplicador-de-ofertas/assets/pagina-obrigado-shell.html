@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<!--
+  ============================================================================
+  PÁGINA DE OBRIGADO · COMPRA CONFIRMADA E ACESSO EM DOIS PASSOS
+  ============================================================================
+  A página que abre logo depois do pagamento. Uma função só: a pessoa entra
+  no que comprou sem precisar escrever pro suporte. O formato é fixo: o
+  topo com a compra confirmada, o aviso pra quem já é cliente, os dois
+  passos, o caminho alternativo se o e-mail não chegou, a nota final e o
+  rodapé. Os passos são da plataforma de entrega de quem vende.
+
+  Quem preenche é o preenchedor, que lê um JSON de tokens, apaga este
+  comentário, tira os blocos opcionais vazios, embute os prints e falha se
+  sobrar algum token:
+    sistemas/multiplicador-de-ofertas/scripts/preencher_pagina_obrigado.py
+  O método inteiro está em:
+    sistemas/multiplicador-de-ofertas/references/formato-pagina-obrigado.md
+
+  Os blocos entre as marcas SE e /SE são opcionais. Sem o dado, o bloco sai
+  inteiro. Print só entra quando é print real da tela da plataforma dela.
+  ============================================================================
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{{META_DESCRIPTION}}">
+  <title>{{PAGE_TITLE}}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family={{FONT_DISPLAY}}:wght@400;600;700;800&family={{FONT_BODY}}:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: {{COLOR_INK}};
+      --acento: {{COLOR_PRIMARY}};
+      --acento-escuro: {{COLOR_PRIMARY_DARK}};
+      --acento-suave: {{COLOR_SOFT}};
+      --paper: #f7f6f2;
+      --surface: #ffffff;
+      --sand: #eee9df;
+      --sand-border: #ded6c7;
+      --line: #d7d4cc;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--paper); }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "{{FONT_BODY}}", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-underline-offset: 3px; }
+    .page {
+      width: min(100%, 860px);
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 40px 64px 46px;
+      background: var(--surface);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.04);
+    }
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 17px;
+      border-bottom: 1px solid var(--line);
+      color: #5d5a54;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .hero { padding: 54px 0 34px; text-align: center; }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      color: var(--acento-escuro);
+      background: var(--acento-suave);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1, h2 { font-family: "{{FONT_DISPLAY}}", "{{FONT_BODY}}", Arial, sans-serif; }
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 7vw, 68px);
+      line-height: 1.02;
+      letter-spacing: -.025em;
+      font-weight: 800;
+    }
+    .lede {
+      max-width: 650px;
+      margin: 26px auto 0;
+      color: #4c4a46;
+      font-size: 20px;
+      line-height: 1.5;
+    }
+    .notice {
+      margin: 4px 0 48px;
+      padding: 23px 26px;
+      border: 1px solid var(--sand-border);
+      border-radius: 4px;
+      background: var(--sand);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .notice strong { font-weight: 800; }
+    .step {
+      display: grid;
+      grid-template-columns: 70px minmax(0, 1fr);
+      gap: 26px;
+      padding: 43px 0 48px;
+      border-top: 1px solid var(--line);
+    }
+    .step-number {
+      color: var(--acento-escuro);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .step-number strong {
+      display: block;
+      margin-top: 2px;
+      font-size: 30px;
+      line-height: 1;
+      letter-spacing: -.04em;
+    }
+    .step h2 {
+      margin: -4px 0 16px;
+      font-size: 30px;
+      line-height: 1.12;
+      letter-spacing: -.02em;
+    }
+    .step p { margin: 0 0 16px; }
+    .step ul { margin: 0 0 23px; padding-left: 21px; }
+    .step li { margin: 0 0 9px; }
+    .step img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-top: 24px;
+      border: 1px solid #dfddd8;
+      border-radius: 3px;
+    }
+    .alternative {
+      margin: 4px 0 30px;
+      padding: 31px 34px 34px;
+      border-radius: 4px;
+      background: #efefed;
+    }
+    .alternative h2 {
+      margin: 0 0 19px;
+      font-size: 28px;
+      line-height: 1.18;
+      letter-spacing: -.02em;
+    }
+    .alternative ul { margin: 0 0 23px; padding-left: 21px; }
+    .alternative li { margin-bottom: 9px; }
+    .alternative img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-top: 25px;
+      border: 1px solid #d8d6d0;
+      border-radius: 3px;
+    }
+    .final-note {
+      margin: 0;
+      padding: 24px 27px;
+      border-left: 5px solid var(--acento);
+      background: var(--acento-suave);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 54px;
+      padding-top: 19px;
+      border-top: 1px solid var(--line);
+      color: #77736d;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    @media (max-width: 680px) {
+      body { font-size: 16px; }
+      .page { padding: 24px 20px 30px; box-shadow: none; }
+      .masthead { font-size: 10px; letter-spacing: .1em; }
+      .hero { padding: 42px 0 29px; }
+      h1 { font-size: 44px; }
+      .lede { margin-top: 21px; font-size: 18px; }
+      .notice { margin-bottom: 34px; padding: 20px; }
+      .step { display: block; padding: 34px 0 38px; }
+      .step-number { margin-bottom: 18px; }
+      .step-number strong {
+        display: inline;
+        margin-left: 5px;
+        font-size: inherit;
+        letter-spacing: .12em;
+      }
+      .step h2 { font-size: 27px; }
+      .alternative { padding: 25px 20px 27px; }
+      .alternative h2 { font-size: 25px; }
+      .final-note { padding: 21px 20px; }
+      .footer { display: block; line-height: 1.7; }
+      .footer span { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <span>{{BRAND_NAME}}</span>
+      <span>Guia de acesso</span>
+    </header>
+
+    <section class="hero">
+      <span class="status">{{STATUS}}</span>
+      <h1>{{TITULO}}</h1>
+      <p class="lede">{{LEDE}}</p>
+    </section>
+
+    <!-- SE:AVISO --><p class="notice"><strong>Atenção:</strong> {{AVISO_CLIENTE}}</p><!-- /SE:AVISO -->
+
+    <section class="step">
+      <div class="step-number">Passo <strong>01</strong></div>
+      <div>
+        <h2>{{PASSO_1_TITULO}}</h2>
+        <p>{{PASSO_1_TEXTO}}</p>
+        <!-- SE:PASSO_1_ITENS --><ul>{{PASSO_1_ITENS}}
+        </ul><!-- /SE:PASSO_1_ITENS -->
+        <!-- SE:PASSO_1_PRINT --><img src="{{PASSO_1_PRINT}}" alt="{{PASSO_1_PRINT_ALT}}"><!-- /SE:PASSO_1_PRINT -->
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="step-number">Passo <strong>02</strong></div>
+      <div>
+        <h2>{{PASSO_2_TITULO}}</h2>
+        <p>{{PASSO_2_TEXTO}}</p>
+        <!-- SE:PASSO_2_ITENS --><ul>{{PASSO_2_ITENS}}
+        </ul><!-- /SE:PASSO_2_ITENS -->
+        <!-- SE:PASSO_2_PRINT --><img src="{{PASSO_2_PRINT}}" alt="{{PASSO_2_PRINT_ALT}}"><!-- /SE:PASSO_2_PRINT -->
+      </div>
+    </section>
+
+    <!-- SE:ALTERNATIVO --><section class="alternative">
+      <h2>{{ALTERNATIVO_TITULO}}</h2>
+      <ul>{{ALTERNATIVO_ITENS}}
+      </ul>
+      <!-- SE:ALTERNATIVO_PRINT --><img src="{{ALTERNATIVO_PRINT}}" alt="{{ALTERNATIVO_PRINT_ALT}}"><!-- /SE:ALTERNATIVO_PRINT -->
+    </section><!-- /SE:ALTERNATIVO -->
+
+    <!-- SE:NOTA_FINAL --><p class="final-note">{{NOTA_FINAL}}</p><!-- /SE:NOTA_FINAL -->
+
+    <footer class="footer">
+      <span>© {{RODAPE_ANO}} {{BRAND_NAME}}</span>
+      <!-- SE:SITE --><span>{{RODAPE_SITE}}</span><!-- /SE:SITE -->
+    </footer>
+  </main>
+</body>
+</html>

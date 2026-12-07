@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{NOME}} · {{SERVIÇO}}</title>
+<!-- CORES: a cor da marca dela no botão e nos títulos das seções, em hexadecimal. Sem cor definida, #1e9e4a no botão, #1e7a3c nos títulos e #ffffff no texto do botão. Cor clara (amarelo, bege): #1f1f1f no texto do botão e nos títulos. -->
+<style>
+:root{--destaque:{{COR DO BOTÃO}};--texto-botao:{{COR DO TEXTO DO BOTÃO}};--titulos:{{COR DOS TÍTULOS}}}
+*{box-sizing:border-box}
+body{margin:0;background:#fafaf7;color:#1f1f1f;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.6}
+main{max-width:640px;margin:0 auto;padding:32px 20px 48px}
+.topo{font-size:17px;color:#555;border-bottom:1px solid #e3e3dc;padding-bottom:16px;margin-bottom:32px}
+.topo strong{color:#1f1f1f}
+.registro{display:block;font-size:15px;margin-top:4px}
+h1{font-size:30px;line-height:1.25;margin:0 0 16px}
+.sub{font-size:18px;color:#333;margin:0 0 40px}
+.aviso{font-size:18px;color:#333;margin:-24px 0 40px}
+h2{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--titulos);margin:40px 0 16px}
+ul{padding-left:20px;margin:0}
+li{margin-bottom:12px}
+.preco{font-size:22px;font-weight:700;margin:0 0 4px}
+.preco-detalhe{margin:0;color:#444}
+.mk{background:#ffe66d;color:#1f1f1f;padding:0 4px;border-radius:3px}
+.botao{display:block;width:100%;margin:48px 0 0;padding:20px 16px;background:var(--destaque);color:var(--texto-botao);text-align:center;text-decoration:none;font-size:20px;font-weight:700;border-radius:10px}
+@media (max-width:480px){h1{font-size:26px}}
+</style>
+</head>
+<body>
+<main>
+<!-- TOPO: nome, o que faz em até 6 palavras e, se o conselho exigir, a inscrição. Sem inscrição, apague o span inteiro. -->
+<div class="topo"><strong>{{NOME}}</strong> · {{O QUE FAZ}}<span class="registro">{{INSCRIÇÃO NO CONSELHO}}</span></div>
+
+<!-- PROMESSA: Eu te ajudo a [resultado] em [prazo], mesmo [objeção]. Embaixo, a linha do serviço. -->
+<h1>{{PROMESSA}}</h1>
+<p class="sub">{{LINHA DE BAIXO: serviço individual para quem, encontros, duração, o que entrega e WhatsApp}}</p>
+
+<!-- QUEM NÃO É: uma ou duas frases logo depois da promessa, dizendo pra quem a página não serve. A primeira frase vai em negrito. -->
+<p class="aviso">{{AVISO DE QUEM NÃO É}}</p>
+
+<!-- ISSO É PRA VOCÊ SE: de 5 a 7 situações, cada uma começando com "Você". Um li por situação. -->
+<h2>Isso é pra você se</h2>
+<ul>
+<li>{{SITUAÇÃO 1}}</li>
+<li>{{SITUAÇÃO 2}}</li>
+<li>{{SITUAÇÃO 3}}</li>
+<li>{{SITUAÇÃO 4}}</li>
+<li>{{SITUAÇÃO 5}}</li>
+</ul>
+
+<!-- QUEM JÁ FEZ: [quem], [prazo]: [o que mudou, com número]. Só com fatos de experiência, o título vira Experiência. Marcador vira <span class="mk">[...]</span>. -->
+<h2>Quem já fez</h2>
+<ul>
+<li>{{PROVA 1}}</li>
+<li>{{PROVA 2}}</li>
+</ul>
+
+<!-- PREÇO: o do pacote, nunca o da hora. Sem preço na página, apague daqui até o fim do preço. -->
+<h2>Preço</h2>
+<p class="preco">{{PREÇO DO PACOTE}}</p>
+<p class="preco-detalhe">{{PARCELADO E VAGAS REAIS}}</p>
+<!-- FIM DO PREÇO -->
+
+<!-- BOTÃO: o número com o código do país, o DDD e o número, só dígitos, sem + e sem zero na frente (55 Brasil, 351 Portugal, 1 Estados Unidos). A mensagem vai codificada pra URL. -->
+<a class="botao" href="https://wa.me/{{WHATSAPP SÓ DÍGITOS}}?text={{MENSAGEM CODIFICADA}}" target="_blank" rel="noopener">{{TEXTO DO BOTÃO}}</a>
+</main>
+</body>
+</html>

@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<!--INSTRUCOES_START
+DOSSIÊ · FONTE DA VERDADE
+Documento visual que mostra os arquivos canônicos da pessoa. Sai no modo DOSSIÊ do Extrator de DNA do Negócio, quando a pessoa pede, com os canônicos que existirem.
+
+COMO PREENCHER:
+1. Substituir TODOS os placeholders {{...}} pelo conteúdo dos canônicos que existem.
+   Espelho fiel do que está nos arquivos. Nada novo, nada reescrito.
+   O mapa de cada placeholder está no passo do dossiê do Extrator de DNA do Negócio.
+2. CONDICIONAIS (remover o bloco inteiro entre os comentários quando não usar):
+   - Canônico que não existe: remover a seção inteira dele (SEC_AVATAR, SEC_METODO, SEC_OFERTA ou SEC_POSICIONAMENTO, START/END). Na linha dele no sumário, o resumo vira "ainda não existe · [ferramenta que faz]". Sem oferta.md, remover também a promessa da capa (PROMESSA_START/END).
+   - Pilar 4 do método (3 pilares = remover): PILAR4_START/END e PILAR4_FW_START/END.
+   - Objeções do avatar: linha 1 sempre. Remover OBJ2/OBJ3/OBJ4 que sobrarem. Com 5 objeções, repetir o bloco.
+   - Concorrentes: linha 1 sempre. Remover CONC2/CONC3 que sobrarem. Com mais de 3, repetir o bloco.
+   - Objeções da oferta: linha 1 sempre. Remover OOBJ2/OOBJ3 que sobrarem.
+   - A teia: entra só se o oferta.md já tem a seção "A teia". Sem ela, remover TEIA_START/END.
+   - Voz "soa como eu": amostra 1 sempre. Remover SOA2/SOA3/SOA4 que sobrarem.
+   - Voz "não soa": contra-exemplo 1 sempre. Remover NAO2/NAO3 que sobrarem.
+3. Frases-âncora e amostras de voz entram SEM aspas. As aspas já estão no design.
+4. Vocabulário, palavras proibidas e palavras que repelem: cada palavra dentro de <span class="chip">palavra</span>.
+5. O que defende, o que rejeita e os degraus da teia: cada item dentro de <div class="item">texto</div>.
+6. DOR_ATUAL e ESTADO_DESEJADO são frases curtas na língua das camadas 4 e 6 do avatar.
+7. Datas no formato "11 de junho de 2026".
+8. Não adicionar emoji, hashtag, travessão nem ponto e vírgula no texto. O crédito do rodapé é fixo.
+9. REMOVER este comentário inteiro (INSTRUCOES_START a INSTRUCOES_END) no arquivo final.
+10. Salvar como entregaveis/extrator-de-dna-do-negocio/dossie.html e validar: nenhuma chave {{...}} sobrando.
+INSTRUCOES_END-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fonte da verdade · {{NOME}}</title>
+<style>
+  :root{
+    --paper:#FBFAF6;
+    --ink:#15120C;
+    --ink-2:#4A453B;
+    --ink-3:#8E887A;
+    --rule:#E6E2D8;
+    --rule-2:#D8D3C7;
+    --accent:#9A2F25;
+    --wash:#F3ECE8;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.68;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 34px 128px}
+
+  .mono{font-family:var(--mono)}
+  .tick{color:var(--accent)}
+
+  /* ── barra de marca ── */
+  .bar{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px 0 0;
+    font-family:var(--mono);font-size:11px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink-3);
+  }
+  .bar .b-r{color:var(--accent)}
+
+  /* ── capa ── */
+  .cover{padding:108px 0 0}
+  .eyebrow{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--ink-3);margin-bottom:30px;
+  }
+  .eyebrow b{color:var(--accent);font-weight:400}
+  h1.name{
+    font-size:clamp(44px,9vw,82px);
+    line-height:.98;letter-spacing:-.035em;font-weight:800;
+  }
+  .thesis{
+    margin-top:42px;padding-left:22px;
+    border-left:2px solid var(--accent);
+    max-width:38ch;
+  }
+  .thesis .t-label{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:12px;
+  }
+  .thesis .t-frase{
+    font-size:clamp(20px,3.1vw,27px);
+    line-height:1.3;letter-spacing:-.012em;font-weight:600;color:var(--ink);
+  }
+  .operador{
+    margin-top:48px;font-family:var(--mono);font-size:12.5px;
+    letter-spacing:.04em;color:var(--ink-2);
+  }
+  .operador span{color:var(--ink-3)}
+
+  /* ── sumário ── */
+  .sumario{margin-top:80px;border-top:1px solid var(--rule-2)}
+  .sumario .s-cap{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--ink-3);padding:18px 0 4px;
+  }
+  .s-row{
+    display:grid;grid-template-columns:26px 168px 1fr;gap:18px;align-items:baseline;
+    padding:15px 0;border-top:1px solid var(--rule);
+  }
+  .s-row .s-n{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.05em}
+  .s-row .s-file{font-family:var(--mono);font-size:13.5px;color:var(--ink);font-weight:500}
+  .s-row .s-desc{color:var(--ink-2);font-size:14px}
+
+  /* ── seções ── */
+  .sec{padding:92px 0 0}
+  .sec-head{border-top:2px solid var(--ink);padding-top:18px;margin-bottom:42px}
+  .sec-head .sh-file{
+    font-family:var(--mono);font-size:clamp(20px,3.4vw,27px);
+    color:var(--ink);font-weight:600;letter-spacing:-.01em;
+  }
+  .sec-head .sh-file .dot{color:var(--accent)}
+  .sec-head .sh-label{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--ink-3);margin-top:8px;
+  }
+
+  .label{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink-3);margin:34px 0 9px;
+  }
+  .label:first-child{margin-top:0}
+  .body{color:var(--ink-2);font-size:15.5px;max-width:64ch}
+  .body b{color:var(--ink);font-weight:600}
+
+  .lead{
+    font-size:clamp(19px,2.5vw,23px);line-height:1.4;
+    letter-spacing:-.01em;font-weight:600;color:var(--ink);
+    max-width:30ch;margin-bottom:8px;
+  }
+
+  /* grade de campos curtos */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:30px 40px;margin-top:6px}
+  .field .body{font-size:15px}
+
+  /* listas com marca */
+  .stack{margin-top:6px}
+  .stack .item{
+    padding:13px 0 13px 20px;border-left:1px solid var(--rule-2);
+    margin-bottom:10px;color:var(--ink-2);font-size:15px;max-width:62ch;
+  }
+  .stack .item b{color:var(--ink)}
+
+  /* ── camadas do avatar ── */
+  .camada{padding:22px 0;border-top:1px solid var(--rule)}
+  .camada:first-of-type{border-top:none;padding-top:4px}
+  .c-head{display:flex;gap:16px;align-items:baseline;margin-bottom:7px}
+  .c-num{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+  .c-nome{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+  .camada p{color:var(--ink-2);font-size:15px;max-width:62ch}
+  .camada.deep .c-num{color:var(--accent)}
+  .camada.deep .c-nome{color:var(--ink)}
+  .camada.deep p{color:var(--ink)}
+
+  /* ── tabela de objeções ── */
+  .obj{margin-top:10px;border-top:1px solid var(--rule-2)}
+  .obj-row{
+    display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:24px;
+    padding:18px 0;border-bottom:1px solid var(--rule);
+  }
+  .obj-col .o-tag{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:7px;
+  }
+  .obj-col.real .o-tag{color:var(--ink-3)}
+  .obj-col.virada .o-tag{color:var(--accent)}
+  .obj-col p{color:var(--ink-2);font-size:14px}
+  .obj-col.virada p{color:var(--ink)}
+
+  /* ── frases-âncora ── */
+  .frases{margin-top:8px}
+  .frase{
+    border-left:2px solid var(--rule-2);
+    padding:9px 0 9px 22px;margin-bottom:15px;
+    font-style:italic;color:var(--ink-2);font-size:16px;max-width:58ch;
+  }
+
+  /* ── chips (vocabulário, proibidas) ── */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .chip{
+    font-family:var(--mono);font-size:12px;letter-spacing:.02em;
+    padding:5px 11px;border:1px solid var(--rule-2);border-radius:2px;
+    color:var(--ink-2);background:#fff;
+  }
+  .chips.ban .chip{color:var(--accent);border-color:#E7CFCB;background:var(--wash)}
+
+  /* ── método ── */
+  .metodo-nome{
+    font-size:clamp(30px,5.6vw,48px);letter-spacing:-.03em;
+    font-weight:800;margin-bottom:8px;
+  }
+  .metodo-frase{color:var(--ink-2);font-size:16px;max-width:58ch;margin-bottom:40px}
+  .pilar{display:flex;gap:24px;padding:22px 0;border-top:1px solid var(--rule)}
+  .pilar .p-num{font-family:var(--mono);font-size:13px;color:var(--accent);min-width:22px;padding-top:3px}
+  .pilar .p-nome{font-size:17px;font-weight:700;letter-spacing:.01em;margin-bottom:3px}
+  .pilar p{color:var(--ink-2);font-size:15px;max-width:56ch}
+
+  /* ── framework ── */
+  .framework{margin-top:64px;border-top:1px solid var(--rule-2);padding-top:36px}
+  .fw-promessa{margin-bottom:36px;max-width:62ch}
+  .fw-promessa .f-cap{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:9px;
+  }
+  .fw-promessa .f-txt{color:var(--ink);font-size:16px;font-weight:600;line-height:1.4}
+  .fw{display:grid;grid-template-columns:1fr 44px 1.1fr 44px 1fr;align-items:center;gap:0}
+  .fw-col .f-label{
+    font-family:var(--mono);font-size:10px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--ink-3);margin-bottom:11px;
+  }
+  .fw-col .f-frase{font-style:italic;color:var(--ink-2);font-size:14.5px;line-height:1.55}
+  .fw-col.estado .f-frase{color:var(--ink);font-style:normal;font-weight:600}
+  .fw-seta{text-align:center;color:var(--accent);font-size:20px;font-family:var(--mono)}
+  .fw-pilares{display:flex;flex-direction:column;gap:9px}
+  .fw-pilares .fp{
+    font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.04em;
+    padding:7px 13px;border:1px solid var(--rule-2);border-radius:2px;background:#fff;
+  }
+
+  /* ── oferta: hero da promessa ── */
+  .hero{
+    background:var(--wash);border:1px solid #ECDCD8;border-radius:3px;
+    padding:34px 32px;margin-bottom:14px;
+  }
+  .hero .h-cap{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--accent);display:block;margin-bottom:14px;
+  }
+  .hero .h-frase{
+    font-size:clamp(22px,3.6vw,30px);line-height:1.24;
+    letter-spacing:-.018em;font-weight:700;color:var(--ink);
+  }
+
+  /* ── voz: soa / não soa ── */
+  .vozcmp{display:grid;grid-template-columns:1fr;gap:14px;margin-top:8px}
+  .vbox{padding:18px 22px;border-radius:3px}
+  .vbox.soa{border:1px solid #E7CFCB;background:var(--wash)}
+  .vbox.fora{border:1px solid var(--rule-2);background:#fff}
+  .vbox .v-tag{
+    font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+    text-transform:uppercase;display:block;margin-bottom:12px;
+  }
+  .vbox.soa .v-tag{color:var(--accent)}
+  .vbox.fora .v-tag{color:var(--ink-3)}
+  .vbox .v-line{font-size:15px;line-height:1.55;margin-bottom:11px}
+  .vbox .v-line:last-child{margin-bottom:0}
+  .vbox.soa .v-line{color:var(--ink)}
+  .vbox.fora .v-line{color:var(--ink-3)}
+
+  /* ── rodapé ── */
+  footer{margin-top:120px;border-top:2px solid var(--ink);padding-top:30px}
+  .f-nota{font-size:15px;color:var(--ink-2);max-width:58ch;margin-bottom:7px}
+  .f-nota b{color:var(--ink);font-weight:600}
+  .f-marca{
+    margin-top:40px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--ink-3);
+  }
+  .f-credito{margin-top:9px;font-family:var(--mono);font-size:11px;color:var(--accent)}
+
+  @media (max-width:680px){
+    .wrap{padding:0 22px 96px}
+    .cover{padding-top:72px}
+    .s-row{grid-template-columns:22px 1fr;gap:4px 14px}
+    .s-row .s-desc{grid-column:2;color:var(--ink-3);font-size:13px}
+    .grid2{grid-template-columns:1fr;gap:24px}
+    .obj-row{grid-template-columns:1fr;gap:14px;padding:20px 0}
+    .fw{grid-template-columns:1fr}
+    .fw-seta{padding:14px 0;transform:rotate(90deg);transform-origin:left center;display:inline-block}
+  }
+
+  @media print{
+    body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .wrap{padding:0 0 32px}
+    .sec{padding-top:48px;page-break-inside:avoid}
+    .cover{padding-top:24px}
+    .framework,.hero,.vozcmp{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="bar">
+    <span>agente</span>
+    <span class="b-r">fonte da verdade</span>
+  </div>
+
+  <!-- ───────── capa ───────── -->
+  <header class="cover">
+    <div class="eyebrow">documento operacional <b>·</b> confidencial</div>
+    <h1 class="name">{{NOME}}</h1>
+
+    <!--PROMESSA_START-->
+    <div class="thesis">
+      <span class="t-label">a promessa</span>
+      <div class="t-frase">{{PROMESSA}}</div>
+    </div>
+    <!--PROMESSA_END-->
+
+    <div class="operador">{{NOME}} <span>· {{DATA}}</span></div>
+
+    <div class="sumario">
+      <div class="s-cap">os sete arquivos</div>
+      <div class="s-row"><span class="s-n">01</span><span class="s-file">contexto.md</span><span class="s-desc">{{CONTEXTO_RESUMO}}</span></div>
+      <div class="s-row"><span class="s-n">02</span><span class="s-file">especialista.md</span><span class="s-desc">{{ESPECIALISTA_RESUMO}}</span></div>
+      <div class="s-row"><span class="s-n">03</span><span class="s-file">avatar.md</span><span class="s-desc">{{AVATAR_RESUMO}}</span></div>
+      <div class="s-row"><span class="s-n">04</span><span class="s-file">metodo.md</span><span class="s-desc">{{METODO_NOME}}</span></div>
+      <div class="s-row"><span class="s-n">05</span><span class="s-file">oferta.md</span><span class="s-desc">{{OFERTA_RESUMO}}</span></div>
+      <div class="s-row"><span class="s-n">06</span><span class="s-file">posicionamento.md</span><span class="s-desc">{{POSICIONAMENTO_RESUMO}}</span></div>
+      <div class="s-row"><span class="s-n">07</span><span class="s-file">voz.md</span><span class="s-desc">{{VOZ_RESUMO}}</span></div>
+    </div>
+  </header>
+
+  <!-- ───────── 01 contexto ───────── -->
+  <section class="sec">
+    <div class="sec-head">
+      <div class="sh-file">contexto<span class="dot">.</span>md</div>
+      <div class="sh-label">o mapa · leia primeiro</div>
+    </div>
+
+    <div class="label">O que é</div>
+    <p class="body">{{CTX_O_QUE_E}}</p>
+
+    <div class="label">Por que existe</div>
+    <p class="body">{{CTX_POR_QUE}}</p>
+
+    <div class="grid2" style="margin-top:34px">
+      <div class="field">
+        <div class="label">Estágio atual</div>
+        <p class="body">{{CTX_ESTAGIO}}</p>
+      </div>
+      <div class="field">
+        <div class="label">Meta · 12 meses</div>
+        <p class="body">{{CTX_META}}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 02 especialista ───────── -->
+  <section class="sec">
+    <div class="sec-head">
+      <div class="sh-file">especialista<span class="dot">.</span>md</div>
+      <div class="sh-label">quem fala · e a partir de onde</div>
+    </div>
+
+    <div class="lead">{{ESP_QUEM}}</div>
+
+    <div class="label">Trajetória</div>
+    <p class="body">{{ESP_TRAJETORIA}}</p>
+
+    <div class="grid2" style="margin-top:34px">
+      <div class="field">
+        <div class="label">Autoridade e prova</div>
+        <p class="body">{{ESP_PROVA}}</p>
+      </div>
+      <div class="field">
+        <div class="label">Skill central</div>
+        <p class="body">{{ESP_SKILL}}</p>
+      </div>
+    </div>
+
+    <div class="label">O que defende</div>
+    <div class="stack">{{ESP_DEFENDE_ITENS}}</div>
+
+    <div class="label">O que rejeita</div>
+    <div class="stack">{{ESP_REJEITA_ITENS}}</div>
+  </section>
+
+  <!--SEC_AVATAR_START-->
+  <!-- ───────── 03 avatar ───────── -->
+  <section class="sec">
+    <div class="sec-head">
+      <div class="sh-file">avatar<span class="dot">.</span>md</div>
+      <div class="sh-label">pra quem · dissecado camada por camada</div>
+    </div>
+
+    <div class="lead">{{AVT_NICHO}}</div>
+
+    <div style="margin-top:32px">
+      <div class="camada">
+        <div class="c-head"><span class="c-num">1</span><span class="c-nome">Demografia</span></div>
+        <p>{{CAMADA_1}}</p>
+      </div>
+      <div class="camada">
+        <div class="c-head"><span class="c-num">2</span><span class="c-nome">Contexto de vida</span></div>
+        <p>{{CAMADA_2}}</p>
+      </div>
+      <div class="camada">
+        <div class="c-head"><span class="c-num">3</span><span class="c-nome">Dores visíveis</span></div>
+        <p>{{CAMADA_3}}</p>
+      </div>
+      <div class="camada deep">
+        <div class="c-head"><span class="c-num">4</span><span class="c-nome">Dores invisíveis</span></div>
+        <p>{{CAMADA_4}}</p>
+      </div>
+      <div class="camada deep">
+        <div class="c-head"><span class="c-num">5</span><span class="c-nome">Tentativas frustradas</span></div>
+        <p>{{CAMADA_5}}</p>
+      </div>
+      <div class="camada deep">
+        <div class="c-head"><span class="c-num">6</span><span class="c-nome">Desejo final</span></div>
+        <p>{{CAMADA_6}}</p>
+      </div>
+    </div>
+
+    <div class="label" style="margin-top:46px">Nível de consciência</div>
+    <p class="body">{{AVT_CONSCIENCIA}}</p>
+
+    <div class="label" style="margin-top:42px">Objeções reais</div>
+    <div class="obj">
+      <div class="obj-row">
+        <div class="obj-col"><span class="o-tag">Declarada</span><p>{{OBJ1_DECL}}</p></div>
+        <div class="obj-col real"><span class="o-tag">A real por trás</span><p>{{OBJ1_REAL}}</p></div>
+        <div class="obj-col virada"><span class="o-tag">A virada</span><p>{{OBJ1_VIRADA}}</p></div>
+      </div>
+      <!--OBJ2_START-->
+      <div class="obj-row">
+        <div class="obj-col"><span class="o-tag">Declarada</span><p>{{OBJ2_DECL}}</p></div>
+        <div class="obj-col real"><span class="o-tag">A real por trás</span><p>{{OBJ2_REAL}}</p></div>
+        <div class="obj-col virada"><span class="o-tag">A virada</span><p>{{OBJ2_VIRADA}}</p></div>
+      </div>
+      <!--OBJ2_END-->
+      <!--OBJ3_START-->
+      <div class="obj-row">
+        <div class="obj-col"><span class="o-tag">Declarada</span><p>{{OBJ3_DECL}}</p></div>
+        <div class="obj-col real"><span class="o-tag">A real por trás</span><p>{{OBJ3_REAL}}</p></div>
+        <div class="obj-col virada"><span class="o-tag">A virada</span><p>{{OBJ3_VIRADA}}</p></div>
+      </div>
+      <!--OBJ3_END-->
+      <!--OBJ4_START-->
+      <div class="obj-row">
+        <div class="obj-col"><span class="o-tag">Declarada</span><p>{{OBJ4_DECL}}</p></div>
+        <div class="obj-col real"><span class="o-tag">A real por trás</span><p>{{OBJ4_REAL}}</p></div>
+        <div class="obj-col virada"><span class="o-tag">A virada</span><p>{{OBJ4_VIRADA}}</p></div>
+      </div>
+      <!--OBJ4_END-->
+    </div>
+
+    <div class="label" style="margin-top:46px">Como essa pessoa fala</div>
+    <div class="frases">
+      <div class="frase">&#8220;{{FRASE_1}}&#8221;</div>
+      <div class="frase">&#8220;{{FRASE_2}}&#8221;</div>
+      <div class="frase">&#8220;{{FRASE_3}}&#8221;</div>
+      <div class="frase">&#8220;{{FRASE_4}}&#8221;</div>
+      <div class="frase">&#8220;{{FRASE_5}}&#8221;</div>
+    </div>
+
+    <div class="label" style="margin-top:38px">Palavras que repelem · nunca usar</div>
+    <div class="chips ban">{{AVT_REPELEM_CHIPS}}</div>
+  </section>
+  <!--SEC_AVATAR_END-->
+
+  <!--SEC_METODO_START-->
+  <!-- ───────── 04 metodo ───────── -->
+  <section class="sec">
+    <div class="sec-head">
+      <div class="sh-file">metodo<span class="dot">.</span>md</div>
+      <div class="sh-label">o sistema que só você vende</div>
+    </div>
+
+    <div class="metodo-nome">{{METODO_NOME}}</div>
+    <p class="metodo-frase">{{MET_FRASE}}</p>
+
+    <div class="pilar">
+      <span class="p-num">01</span>
+      <div><div class="p-nome">{{PILAR_1_NOME}}</div><p>{{PILAR_1_PAPEL}}</p></div>
+    </div>
+    <div class="pilar">
+      <span class="p-num">02</span>
+      <div><div class="p-nome">{{PILAR_2_NOME}}</div><p>{{PILAR_2_PAPEL}}</p></div>
+    </div>
+    <div class="pilar">
+      <span class="p-num">03</span>
+      <div><div class="p-nome">{{PILAR_3_NOME}}</div><p>{{PILAR_3_PAPEL}}</p></div>
+    </div>
+    <!--PILAR4_START-->
+    <div class="pilar">
+      <span class="p-num">04</span>
+      <div><div class="p-nome">{{PILAR_4_NOME}}</div><p>{{PILAR_4_PAPEL}}</p></div>
+    </div>
+    <!--PILAR4_END-->
+
+    <div class="label" style="margin-top:42px">Por que funciona</div>
+    <p class="body">{{MET_PORQUE}}</p>
+
+    <div class="framework">
+      <div class="fw-promessa">
+        <span class="f-cap">o caminho</span>
+        <div class="f-txt">{{PROMESSA}}</div>
+      </div>
+      <div class="fw">
+        <div class="fw-col">
+          <div class="f-label">Dor atual</div>
+          <div class="f-frase">&#8220;{{DOR_ATUAL}}&#8221;</div>
+        </div>
+        <div class="fw-seta">&#8594;</div>
+        <div class="fw-col">
+          <div class="f-label">{{METODO_NOME}}</div>
+          <div class="fw-pilares">
+            <div class="fp">{{PILAR_1_NOME}}</div>
+            <div class="fp">{{PILAR_2_NOME}}</div>
+            <div class="fp">{{PILAR_3_NOME}}</div>
+            <!--PILAR4_FW_START-->
+            <div class="fp">{{PILAR_4_NOME}}</div>
+            <!--PILAR4_FW_END-->
+          </div>
+        </div>
+        <div class="fw-seta">&#8594;</div>
+        <div class="fw-col estado">
+          <div class="f-label">Estado desejado</div>
+          <div class="f-frase">&#8220;{{ESTADO_DESEJADO}}&#8221;</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:56px">
+      <div class="field">
+        <div class="label">Descrição · bio</div>
+        <p class="body">{{MET_DESC_BAIXA}}</p>
+      </div>
+      <div class="field">
+        <div class="label">Descrição · página</div>
+        <p class="body">{{MET_DESC_ALTA}}</p>
+      </div>
+    </div>
+  </section>
+  <!--SEC_METODO_END-->
+
+  <!--SEC_OFERTA_START-->
+  <!-- ───────── 05 oferta ───────── -->
+  <section class="sec">
+    <div class="sec-head">
+      <div class="sh-file">oferta<span class="dot">.</span>md</div>
+      <div class="sh-label">por onde o dinheiro entra</div>
+    </div>
+
+    <div class="hero">
+      <span class="h-cap">promessa primária</span>
+      <div class="h-frase">{{PROMESSA}}</div>
+    </div>
+
+    <div class="grid2" style="margin-top:38px">
+      <div class="field">
+        <div class="label">Formato</div>
+        <p class="body">{{OFR_FORMATO}}</p>
+      </div>
+      <div class="field">
+        <div class="label">Preço e estrutura</div>
+        <p class="body">{{OFR_PRECO}}</p>
+      </div>
+    </div>
+
+    <div class="label">Entregáveis</div>
+    <p class="body">{{OFR_ENTREGAVEIS}}</p>
+
+    <div class="label">Mecanismo único</div>
+    <p class="body">{{OFR_MECANISMO}}</p>
+
+    <div class="grid2" style="margin-top:34px">
+      <div class="field">
+        <div class="label">Garantia</div>
+        <p class="body">{{OFR_GARANTIA}}</p>
+      </div>
+      <div class="field">
+        <div class="label">Quick win · 24 a 72h</div>
+        <p class="body">{{OFR_QUICKWIN}}</p>
+      </div>
+    </div>
+
+    <div class="label" style="margin-top:42px">Objeções da venda</div>
+    <div class="obj">
+      <div class="obj-row" style="grid-template-columns:1fr 1.3fr">
+        <div class="obj-col"><span class="o-tag">Declarada</span><p>{{OOBJ1_DECL}}</p></div>
+        <div class="obj-col virada"><span class="o-tag">A resposta</span><p>{{OOBJ1_RESP}}</p></div>
+      </div>
+      <!--OOBJ2_START-->
+      <div class="obj-row" style="grid-template-columns:1fr 1.3fr">
+        <div class="obj-col"><span class="o-tag">Declarada</span><p>{{OOBJ2_DECL}}</p></div>
+        <div class="obj-col virada"><span class="o-tag">A resposta</span><p>{{OOBJ2_RESP}}</p></div>
+      </div>
+      <!--OOBJ2_END-->
+      <!--OOBJ3_START-->
+      <div class="obj-row" style="grid-template-columns:1fr 1.3fr">
+        <div class="obj-col"><span class="o-tag">Declarada</span><p>{{OOBJ3_DECL}}</p></div>
+        <div class="obj-col virada"><span class="o-tag">A resposta</span><p>{{OOBJ3_RESP}}</p></div>
+      </div>
+      <!--OOBJ3_END-->
+    </div>
+
+    <!--TEIA_START-->
+    <div class="label" style="margin-top:42px">A teia · os degraus</div>
+    <div class="stack">{{TEIA_ITENS}}</div>
+    <!--TEIA_END-->
+  </section>
+  <!--SEC_OFERTA_END-->
+
+  <!--SEC_POSICIONAMENTO_START-->
+  <!-- ───────── 06 posicionamento ───────── -->
+  <section class="sec">
+    <div class="sec-head">
+      <div class="sh-file">posicionamento<span class="dot">.</span>md</div>
+      <div class="sh-label">por que você · e não o concorrente</div>
+    </div>
+
+    <div class="hero">
+      <span class="h-cap">a big idea</span>
+      <div class="h-frase">{{POS_BIGIDEA}}</div>
+    </div>
+
+    <div class="grid2" style="margin-top:38px">
+      <div class="field">
+        <div class="label">O inimigo comum</div>
+        <p class="body">{{POS_INIMIGO}}</p>
+      </div>
+      <div class="field">
+        <div class="label">O diferencial</div>
+        <p class="body">{{POS_DIFERENCIAL}}</p>
+      </div>
+    </div>
+
+    <div class="label">Concorrentes e alternativas</div>
+    <div class="stack">
+      <div class="item"><b>{{CONC1_OPCAO}}</b> &#8594; {{CONC1_CUNHA}}</div>
+      <!--CONC2_START-->
+      <div class="item"><b>{{CONC2_OPCAO}}</b> &#8594; {{CONC2_CUNHA}}</div>
+      <!--CONC2_END-->
+      <!--CONC3_START-->
+      <div class="item"><b>{{CONC3_OPCAO}}</b> &#8594; {{CONC3_CUNHA}}</div>
+      <!--CONC3_END-->
+    </div>
+
+    <div class="label">Por que escolher você</div>
+    <p class="body">{{POS_PORQUE}}</p>
+
+    <div class="label">A categoria</div>
+    <p class="body">{{POS_CATEGORIA}}</p>
+  </section>
+  <!--SEC_POSICIONAMENTO_END-->
+
+  <!-- ───────── 07 voz ───────── -->
+  <section class="sec">
+    <div class="sec-head">
+      <div class="sh-file">voz<span class="dot">.</span>md</div>
+      <div class="sh-label">como você soa · a IA escreve com isto</div>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <div class="label">Tom</div>
+        <p class="body">{{VOZ_TOM}}</p>
+      </div>
+      <div class="field">
+        <div class="label">Ritmo e estrutura</div>
+        <p class="body">{{VOZ_RITMO}}</p>
+      </div>
+    </div>
+
+    <div class="label">Vocabulário-assinatura</div>
+    <div class="chips">{{VOZ_VOCAB_CHIPS}}</div>
+
+    <div class="label" style="margin-top:38px">Palavras proibidas · a IA nunca escreve</div>
+    <div class="chips ban">{{VOZ_PROIBIDAS_CHIPS}}</div>
+
+    <div class="label" style="margin-top:42px">A voz, no concreto</div>
+    <div class="vozcmp">
+      <div class="vbox soa">
+        <span class="v-tag">soa como eu</span>
+        <div class="v-line">{{VOZ_SOA1}}</div>
+        <!--SOA2_START--><div class="v-line">{{VOZ_SOA2}}</div><!--SOA2_END-->
+        <!--SOA3_START--><div class="v-line">{{VOZ_SOA3}}</div><!--SOA3_END-->
+        <!--SOA4_START--><div class="v-line">{{VOZ_SOA4}}</div><!--SOA4_END-->
+      </div>
+      <div class="vbox fora">
+        <span class="v-tag">não soa como eu</span>
+        <div class="v-line">{{VOZ_NAO1}}</div>
+        <!--NAO2_START--><div class="v-line">{{VOZ_NAO2}}</div><!--NAO2_END-->
+        <!--NAO3_START--><div class="v-line">{{VOZ_NAO3}}</div><!--NAO3_END-->
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="f-nota"><b>Isto é a fonte da verdade.</b> Os sete arquivos que acompanham este documento são a versão que qualquer IA lê pra trabalhar no seu lugar: a comunicação que atrai, a oferta que vende, o sistema que roda.</div>
+    <div class="f-nota">Imprime. Cola na parede. Joga os arquivos na base. Esse é o novo ponto de partida.</div>
+    <div class="f-marca">agente · moneybrand</div>
+    <div class="f-credito">feito com o método moneybrand · @dougdemarco_</div>
+  </footer>
+
+</div>
+</body>
+</html>
